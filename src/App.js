@@ -1,24 +1,38 @@
-import logo from './logo.svg';
-import './App.css';
+import Navbar from './Navbar';
+import Home from './Home';
+import { BrowserRouter as Router, Switch,Route } from 'react-router-dom/cjs/react-router-dom';
+import Create from './Create';
+import Blogdetails from './Blogdetails';
+import Notfound from './NotFound';
+
+
 
 function App() {
   return (
+    <Router>
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      
+      <Navbar></Navbar>
+      <div className="content">
+        <Switch>
+          <Route exact path='/'>
+        <Home/>
+        </Route>
+        <Route  path='/Create'>
+        <Create/>
+        </Route>
+        <Route path="/blogs/:id" >
+        <Blogdetails/>
+        </Route>
+        <Route path=" * " >
+        <Notfound/>
+        </Route>
+        
+        </Switch>
+      </div>
+      
     </div>
+    </Router>
   );
 }
 
